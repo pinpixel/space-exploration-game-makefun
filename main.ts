@@ -1,29 +1,54 @@
-// Starfall Drift — the hand-in program (Node 22, standard library only). The game itself is
-// this directory's game/ folder: plain static files a desktop browser plays offline, no
-// build step and no network. This program copies game/ and screenshots/ from beside itself
-// to /output and writes /output/dossier.json — the summary the make.fun judge reads — with
-// buildDossier from the vendored library in vendor/makefun-game.ts, which is the kit's copy,
-// unchanged. Serve the game locally with `node serve.ts` (http://localhost:8080). Outside
-// the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
+// STARFALL DRIFT — hand-in program for the make.fun space exploration bounty.
+//
+// The game is the game/ folder sitting next to this file: static HTML, CSS and
+// JavaScript that a desktop browser runs fully offline (no build step, no
+// network calls). This program's only job is to hand that folder in: it copies
+// game/ and screenshots/ into the output directory and then asks the vendored
+// make.fun library (vendor/makefun-game.ts, the kit's own copy, unmodified) to
+// summarise the result as dossier.json, which is what the judge reads.
+//
+// The grader provides /output; for a local dry run point MAKEFUN_OUTPUT_DIR
+// somewhere writable instead:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// To play the game itself, serve this folder with `node serve.ts` and open
+// http://localhost:8080 in a browser.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
 
-const here = fileURLToPath(new URL('.', import.meta.url));
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const entryDir = fileURLToPath(new URL('.', import.meta.url));
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-mkdirSync(out, { recursive: true });
-cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
-mkdirSync(join(out, 'screenshots'), { recursive: true });
-if (existsSync(join(here, 'screenshots'))) {
-  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+// Copy one payload folder from beside this file into the output directory.
+// The destination is created first so an empty source still leaves a folder
+// behind; a missing source is skipped silently (screenshots/ is optional at
+// this step — buildDossier is the one that refuses an entry with none).
+function stageFolder(name: string): void {
+  const from = join(entryDir, name);
+  const to = join(outputDir, name);
+  mkdirSync(to, { recursive: true });
+  if (existsSync(from)) {
+    cpSync(from, to, { recursive: true });
+  }
 }
 
-// The scorer's own caps, as the kit's main.ts sets them: the dossier text is capped at
-// 160 KiB; screenshots at 4 files of 256 KiB; game/ at 993 entries, 48 MiB, 1,000-byte paths.
+// Pre-flight guard: without game/index.html there is no game to hand in, and
+// cpSync's raw "no such file or directory" stack would not say that plainly.
+// Refuse up front, in words, before anything is copied.
+if (!existsSync(join(entryDir, 'game', 'index.html'))) {
+  console.error('main.ts: game/index.html is missing beside main.ts — there is no game to hand in.');
+  process.exit(1);
+}
+
+mkdirSync(outputDir, { recursive: true });
+stageFolder('game');
+stageFolder('screenshots');
+
+// The judge's caps, exactly as the competition's gate sets them: dossier text
+// up to 160 KiB; at most 4 screenshots of 256 KiB each; game/ up to 993
+// entries and 48 MiB in total, with no single path over 1,000 bytes.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
@@ -33,11 +58,15 @@ const caps: DossierCaps = {
 };
 
 try {
-  writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
+  const dossierPath = join(outputDir, 'dossier.json');
+  writeFileSync(dossierPath, buildDossier(outputDir, caps));
+  // A local dry run is the only run whose output the entrant can see, so say
+  // plainly that the hand-in completed and where the dossier went.
+  console.log(`main.ts: handed in game/ and screenshots/; dossier written to ${dossierPath}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
-  // The grader keeps a run's output from the entrant, so this local run is where a refusal
-  // is read: say plainly what buildDossier refused and stop with a failing exit code.
-  console.error(`main.ts: no dossier.json written: ${err.message}`);
+  // The grader does not show a run's output to the entrant, so a local run is
+  // the only place this refusal can be read. State it plainly and fail.
+  console.error(`main.ts: dossier.json not written — ${err.message}`);
   process.exitCode = 1;
 }
