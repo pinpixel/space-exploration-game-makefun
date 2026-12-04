@@ -1,0 +1,125 @@
+/* EMBERWAKE — interface styling. Deep-space charcoal, ember orange, lantern gold. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #07090f;
+  color: #e8e2d4;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+}
+#app { width: 1280px; height: 800px; margin: 0 auto; padding: 10px 12px; display: flex; flex-direction: column; }
+
+/* ---- header / resource bar ---- */
+#hud {
+  display: flex; align-items: center; gap: 18px;
+  padding: 6px 12px 10px 4px;
+  border-bottom: 2px solid #2a2118;
+}
+#brand h1 {
+  margin: 0; font-size: 27px; letter-spacing: 6px; font-weight: 800;
+  color: #ffb454; text-shadow: 0 0 14px rgba(255, 150, 50, .45);
+  font-family: Georgia, "Times New Roman", serif;
+}
+#brand .tagline { margin: 0; font-size: 11px; letter-spacing: 2.5px; color: #9d937e; text-transform: uppercase; }
+#resources { display: flex; gap: 8px; flex: 1; flex-wrap: nowrap; }
+.chip {
+  background: #12151f; border: 1px solid #333a4d; border-radius: 6px;
+  padding: 5px 9px; font-size: 11px; letter-spacing: 1.2px; color: #aab3c5; white-space: nowrap;
+}
+.chip b { color: #f4efe2; font-size: 13px; margin-left: 3px; }
+.chip.beacon { border-color: #8a6420; background: #1d1808; color: #e8c877; }
+.chip.beacon b { color: #ffd977; }
+.chip.dim { opacity: .75; }
+.chip.low b { color: #ff7a5c; }
+#restart, #end-restart {
+  background: #2a1c0d; color: #ffcf87; border: 1px solid #8a6420; border-radius: 6px;
+  padding: 8px 14px; font-size: 12px; letter-spacing: 1px; cursor: pointer; font-family: inherit;
+}
+#restart:hover, #end-restart:hover { background: #3a270f; }
+
+/* ---- main row ---- */
+#main { display: flex; gap: 12px; margin-top: 10px; }
+#stage { position: relative; width: 896px; height: 664px; }
+#view {
+  display: block; width: 896px; height: 664px;
+  background: #05070d; border: 1px solid #2c3247; border-radius: 8px; cursor: crosshair;
+}
+#banner {
+  position: absolute; left: 50%; top: 26px; transform: translateX(-50%);
+  background: rgba(20, 16, 6, .92); border: 1px solid #c9962e; border-radius: 8px;
+  color: #ffe1a1; padding: 10px 22px; font-size: 17px; letter-spacing: 1px; text-align: center;
+  box-shadow: 0 4px 30px rgba(0,0,0,.6); pointer-events: none; max-width: 760px;
+}
+#banner small { display: block; font-size: 12px; color: #cdbd93; letter-spacing: .4px; margin-top: 3px; }
+
+/* ---- side panel ---- */
+#panel {
+  width: 348px; height: 664px; display: flex; flex-direction: column; gap: 10px;
+}
+#panel section {
+  background: #0d1017; border: 1px solid #262c3f; border-radius: 8px; padding: 10px 12px;
+}
+#sysinfo h2 { margin: 0 0 2px; font-size: 19px; color: #ffd9a0; font-family: Georgia, serif; letter-spacing: .5px; }
+#sysinfo .sector { font-size: 11px; letter-spacing: 2px; color: #8fa3c8; text-transform: uppercase; }
+#sysinfo p { margin: 6px 0; font-size: 13px; line-height: 1.45; color: #cfc8b4; }
+.world {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  background: #141926; border: 1px solid #2c3550; border-radius: 6px;
+  color: #e8e2d4; padding: 6px 8px; margin-top: 6px; font-size: 13px; cursor: pointer; text-align: left; font-family: inherit;
+}
+.world:hover { border-color: #c9962e; }
+.world .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: 0 0 6px rgba(255,255,255,.25); }
+.world .wname { flex: 1; }
+.world .wmeta { font-size: 11px; color: #93a0ba; }
+.world.here { border-color: #ffb454; background: #1d1a10; }
+.world .sig { color: #ffd977; font-size: 11px; letter-spacing: .5px; }
+#actions { display: flex; flex-direction: column; gap: 7px; }
+#actions h3, #logwrap h3 {
+  margin: 0 0 4px; font-size: 11px; letter-spacing: 2px; color: #8fa3c8; text-transform: uppercase;
+}
+.act {
+  background: #1a2233; color: #eaf0ff; border: 1px solid #3a4767;
+  border-radius: 6px; padding: 8px 10px; font-size: 13.5px; cursor: pointer; text-align: left; font-family: inherit;
+}
+.act:hover:not(:disabled) { background: #232f49; border-color: #c9962e; }
+.act:disabled { opacity: .42; cursor: default; }
+.act .cost { float: right; color: #ffcf87; font-size: 12px; }
+.act.primary { background: #33240d; border-color: #8a6420; color: #ffe1a1; }
+.act.primary:hover:not(:disabled) { background: #45300f; }
+.trade-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 3px 0; color: #cfc8b4; }
+.trade-row button {
+  background: #1a2233; color: #eaf0ff; border: 1px solid #3a4767; border-radius: 5px;
+  padding: 4px 10px; cursor: pointer; font-family: inherit; font-size: 12.5px;
+}
+.trade-row button:hover:not(:disabled) { border-color: #c9962e; }
+.trade-row button:disabled { opacity: .4; cursor: default; }
+#logwrap { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+#log { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+#log li {
+  font-size: 12.5px; line-height: 1.4; color: #b9bfae; padding: 4px 2px;
+  border-bottom: 1px dashed #222839;
+}
+#log li.found { color: #ffd977; }
+#log li.bad { color: #ff9a7a; }
+#log li.good { color: #a5e8b0; }
+#log li .when { color: #5f6c88; font-size: 11px; margin-right: 5px; }
+
+/* ---- modal + end screen ---- */
+#modal, #endscreen {
+  position: fixed; inset: 0; background: rgba(3, 4, 8, .66);
+  display: flex; align-items: center; justify-content: center; z-index: 5;
+}
+#modal.hidden, #endscreen.hidden, #banner.hidden { display: none; }
+#modal-card, #end-card {
+  width: 520px; background: #101623; border: 1px solid #c9962e; border-radius: 10px;
+  padding: 22px 26px; box-shadow: 0 12px 60px rgba(0,0,0,.8);
+}
+#modal-card h2, #end-card h2 { margin: 0 0 8px; color: #ffb454; font-family: Georgia, serif; font-size: 22px; }
+#modal-card p, #end-card p { font-size: 14.5px; line-height: 1.55; color: #ddd6c2; }
+#modal-choices { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+#modal-choices button {
+  background: #1a2233; color: #eaf0ff; border: 1px solid #3a4767; border-radius: 6px;
+  padding: 10px 12px; font-size: 14px; cursor: pointer; text-align: left; font-family: inherit;
+}
+#modal-choices button:hover { border-color: #ffb454; background: #232f49; }
+#modal-choices button .hint { display: block; font-size: 12px; color: #93a0ba; margin-top: 2px; }

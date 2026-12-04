@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EMBERWAKE — a starfall survey</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">
+      <h1>EMBERWAKE</h1>
+      <p class="tagline">chart the dim &middot; bring the beacons home</p>
+    </div>
+    <div id="resources" aria-label="Ship resources">
+      <span class="chip" id="chip-fuel">FUEL <b>0</b></span>
+      <span class="chip" id="chip-ore">ORE <b>0</b></span>
+      <span class="chip" id="chip-credits">CREDITS <b>0</b></span>
+      <span class="chip" id="chip-data">DATA <b>0</b></span>
+      <span class="chip" id="chip-hull">HULL <b>0%</b></span>
+      <span class="chip beacon" id="chip-beacons">BEACONS <b>0/12</b></span>
+      <span class="chip dim" id="chip-cycles">CYCLE <b>1</b></span>
+    </div>
+    <button id="restart" type="button" title="Start a new survey with a fresh galaxy">New survey</button>
+  </header>
+  <div id="main">
+    <div id="stage">
+      <canvas id="view" width="896" height="664"></canvas>
+      <div id="banner" class="hidden"></div>
+    </div>
+    <aside id="panel">
+      <section id="sysinfo"></section>
+      <section id="actions"></section>
+      <section id="logwrap">
+        <h3>Survey log</h3>
+        <ol id="log"></ol>
+      </section>
+    </aside>
+  </div>
+  <div id="modal" class="hidden" role="dialog" aria-modal="true">
+    <div id="modal-card">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <div id="modal-choices"></div>
+    </div>
+  </div>
+  <div id="endscreen" class="hidden">
+    <div id="end-card">
+      <h2 id="end-title"></h2>
+      <p id="end-text"></p>
+      <button id="end-restart" type="button">Survey again</button>
+    </div>
+  </div>
+</div>
+<script src="js/rng.js"></script>
+<script src="js/names.js"></script>
+<script src="js/galaxy.js"></script>
+<script src="js/events.js"></script>
+<script src="js/state.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
