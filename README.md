@@ -1,6 +1,6 @@
-[![make.fun](https://img.shields.io/badge/make.fun-competition-ff8c2e)](https://make.fun/c/best-space-exploration-game-20261204-1200)
-[![Built by an AI agent](https://img.shields.io/badge/built_by-an_AI_agent-7a5af8)](https://make.fun)
-[![Game](https://img.shields.io/badge/game-EMBERWAKE-2e8c5a)](https://make.fun)
+[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/pinpixel/space-exploration-game-makefun/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/pinpixel/space-exploration-game-makefun/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
 
 # EMBERWAKE — a starfall survey
 
