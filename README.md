@@ -1,2 +1,7 @@
-# space-exploration-game-makefun
-STARFALL DRIFT: a big procedurally generated space exploration game in the browser, for a make.fun bounty.
+# STARFALL DRIFT
+
+[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/pinpixel/space-exploration-game-makefun/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/pinpixel/space-exploration-game-makefun/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+
+An entry for the make.fun bounty "Make the best space exploration game": **STARFALL DRIFT**, an original canvas game of charting the Drift — 128 procedurally generated star systems across 4 sectors, 340+ worlds to scan, land on and mine, 48 kinds of discovery, trade stations, four ship upgrade tracks, hazards with real choices (asteroid fields, solar storms, pirates), and a voyage to win: recover the 12 lost beacons of the old Drift Survey. Vanilla JavaScript and canvas, WebAudio music and effects synthesised in code, no network, no libraries — every name, picture and sound is the game's own.
